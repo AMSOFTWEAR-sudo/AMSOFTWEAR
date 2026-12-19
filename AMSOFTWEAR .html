@@ -1,0 +1,1943 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AM Mobile Unlocking Service | AM SOFTWEAR</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            black: '#070404',
+                            dark: '#100707',
+                            card: '#160b0b',
+                            cardHover: '#1f0f0f',
+                            red: '#c91414',
+                            crimson: '#7d0808',
+                            gold: '#f5c542',
+                            goldLight: '#ffe885',
+                            goldDark: '#b38108',
+                        }
+                    },
+                    boxShadow: {
+                        'gold-glow': '0 0 28px rgba(245, 197, 66, 0.25)',
+                        'gold-glow-lg': '0 0 45px rgba(245, 197, 66, 0.35)',
+                        'red-glow': '0 0 32px rgba(201, 20, 20, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #070404;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+        /* High-tech subtle grid + ambient glow */
+        .bg-tech-grid {
+            background-image:
+                radial-gradient(circle at 20% 0%, rgba(201, 20, 20, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 80% 15%, rgba(245, 197, 66, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 50% 85%, rgba(125, 8, 8, 0.16) 0%, transparent 50%),
+                linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+        }
+        .glass-panel {
+            background: rgba(22, 11, 11, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        .gold-gradient-text {
+            background: linear-gradient(95deg, #fff2b2 0%, #f5c542 45%, #d19613 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* 3D Fallback Logo Badge */
+        .logo-3d-fallback {
+            background: radial-gradient(circle at 30% 25%, #e51d1d 0%, #990808 65%, #4d0202 100%);
+            box-shadow: inset 0 6px 18px rgba(255, 180, 180, 0.35), inset 0 -10px 25px rgba(0, 0, 0, 0.75);
+        }
+        .logo-text-3d {
+            text-shadow: 0 2px 0 #6e0404, 0 5px 12px rgba(0, 0, 0, 0.8);
+        }
+        /* Floating subtle animation for hero logo */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+        /* Modal animation */
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.94) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-animate {
+            animation: modalPop 0.22s ease-out forwards;
+        }
+        /* Hide scrollbar on filter pills */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-tech-grid min-h-screen flex flex-col font-sans antialiased selection:bg-brand-gold selection:text-brand-black">
+
+    <!-- 1. Sticky Glassmorphic Navbar -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-brand-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand -->
+                <a href="#home" class="flex items-center gap-3 group shrink-0">
+                    <div class="w-11 h-11 rounded-full p-0.5 bg-gradient-to-br from-brand-goldLight via-brand-gold to-brand-goldDark shadow-gold-glow">
+                        <div class="w-full h-full rounded-full bg-brand-crimson overflow-hidden flex items-center justify-center">
+                            <img
+                                src="1001488911_2.jpg"
+                                alt="AM Mobile Logo"
+                                class="w-full h-full object-cover"
+                                onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                            >
+                            <i class="hidden fa-solid fa-unlock-keyhole text-brand-gold text-sm"></i>
+                        </div>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block font-display text-sm sm:text-base font-extrabold tracking-tight text-white group-hover:text-brand-gold transition">
+                            AM Mobile Unlocking Service
+                        </span>
+                        <span class="block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-brand-gold/90">
+                            AM SOFTWEAR
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-gray-300">
+                    <a href="#home" class="hover:text-brand-gold transition">Home</a>
+                    <a href="#rentals" class="hover:text-brand-gold transition">Tool Rentals</a>
+                    <a href="#activations" class="hover:text-brand-gold transition">Activations</a>
+                    <a href="#services" class="hover:text-brand-gold transition">PC &amp; Services</a>
+                    <a href="#contact" class="hover:text-brand-gold transition">Contact</a>
+                </nav>
+
+                <!-- Right CTA Button -->
+                <div class="flex items-center gap-3">
+                    <button
+                        onclick="openOrderModal('Website Order / Instant Tool Inquiry', 'Contact for Best Rate')"
+                        class="inline-flex flex-col items-center justify-center px-4 py-1.5 rounded-xl bg-gradient-to-r from-brand-red to-brand-crimson border border-brand-gold/60 text-white shadow-red-glow hover:shadow-gold-glow hover:scale-[1.02] active:scale-[0.98] transition cursor-pointer"
+                    >
+                        <span class="text-xs sm:text-sm font-extrabold leading-tight flex items-center gap-1.5">
+                            <i class="fa-solid fa-bolt text-brand-gold text-[11px]"></i>
+                            Order Now
+                        </span>
+                        <span class="text-[10px] font-bold tracking-wider text-brand-goldLight leading-tight">
+                            0332 1632494
+                        </span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobileMenuBtn" class="lg:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-gray-200 hover:text-brand-gold hover:border-brand-gold/40 transition cursor-pointer" aria-label="Toggle Menu">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Dropdown Menu -->
+            <div id="mobileMenu" class="hidden lg:hidden pb-4 pt-2 border-t border-white/10">
+                <nav class="flex flex-col gap-1.5 text-sm font-medium text-gray-300">
+                    <a href="#home" class="px-3 py-2.5 rounded-lg hover:bg-white/5 hover:text-brand-gold transition mobile-link">Home</a>
+                    <a href="#rentals" class="px-3 py-2.5 rounded-lg hover:bg-white/5 hover:text-brand-gold transition mobile-link">Tool Rentals</a>
+                    <a href="#activations" class="px-3 py-2.5 rounded-lg hover:bg-white/5 hover:text-brand-gold transition mobile-link">Activations</a>
+                    <a href="#services" class="px-3 py-2.5 rounded-lg hover:bg-white/5 hover:text-brand-gold transition mobile-link">PC &amp; Services</a>
+                    <a href="#contact" class="px-3 py-2.5 rounded-lg hover:bg-white/5 hover:text-brand-gold transition mobile-link">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+
+        <!-- 2. Hero Section -->
+        <section id="home" class="relative py-14 sm:py-20 lg:py-24 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col-reverse lg:flex-row items-center justify-between gap-12 lg:gap-16">
+
+                    <!-- Hero Text Column -->
+                    <div class="w-full lg:w-3/5 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-brand-red/20 border border-brand-gold/40 text-brand-gold text-xs font-bold uppercase tracking-wider mb-6">
+                            <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                            Official AM SOFTWEAR Hub &bull; 24/7 Active
+                        </div>
+
+                        <h1 class="font-display text-3xl sm:text-5xl lg:text-[3.5rem] font-black tracking-tight text-white leading-[1.12] mb-5">
+                            Professional GSM Tool Rentals, Activations &amp; <span class="gold-gradient-text">Unlocking Services</span>
+                        </h1>
+
+                        <p class="text-sm sm:text-lg text-gray-300 font-medium max-w-2xl mx-auto lg:mx-0 mb-8 flex flex-wrap items-center justify-center lg:justify-start gap-x-2.5 gap-y-1">
+                            <span class="text-brand-gold font-semibold">24/7 Instant Delivery</span>
+                            <span class="text-gray-600">&bull;</span>
+                            <span>Trusted Software Solutions</span>
+                            <span class="text-gray-600">&bull;</span>
+                            <span>Pakistan &amp; Worldwide</span>
+                        </p>
+
+                        <!-- Hero CTA Buttons -->
+                        <div class="flex flex-col sm:flex-row items-center sm:items-start justify-center lg:justify-start gap-4">
+                            <a href="#rentals" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-gradient-to-r from-brand-goldLight via-brand-gold to-brand-goldDark text-brand-black font-display font-extrabold text-sm sm:text-base shadow-gold-glow hover:brightness-110 active:scale-[0.98] transition">
+                                <i class="fa-solid fa-bolt"></i>
+                                Rent a Tool Now
+                            </a>
+
+                            <!-- Order on Website Button with Phone Number Directly Underneath -->
+                            <div class="w-full sm:w-auto flex flex-col items-center">
+                                <button
+                                    onclick="openOrderModal('General Website Order / Tool Rental / Activation', 'Best Available Rate')"
+                                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-gradient-to-r from-brand-red to-brand-crimson border border-brand-gold/60 text-white font-display font-extrabold text-sm sm:text-base shadow-red-glow hover:shadow-gold-glow hover:brightness-110 active:scale-[0.98] transition cursor-pointer"
+                                >
+                                    <i class="fa-brands fa-whatsapp text-green-400 text-lg"></i>
+                                    Order on Website
+                                </button>
+                                <button
+                                    onclick="copyPhoneNumber()"
+                                    class="mt-2 inline-flex items-center gap-1.5 text-sm sm:text-base font-extrabold tracking-widest text-brand-gold hover:text-brand-goldLight transition cursor-pointer"
+                                    title="Click to copy number"
+                                >
+                                    <i class="fa-brands fa-whatsapp text-green-400 text-xs"></i>
+                                    0332 1632494
+                                    <i class="fa-regular fa-copy text-[11px] opacity-75"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Quick Highlights -->
+                        <div class="grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 mt-10 pt-8 border-t border-white/10">
+                            <div>
+                                <div class="font-display text-xl sm:text-2xl font-black text-brand-gold">24/7</div>
+                                <div class="text-[11px] sm:text-xs text-gray-400 font-medium mt-0.5">Instant Delivery</div>
+                            </div>
+                            <div>
+                                <div class="font-display text-xl sm:text-2xl font-black text-white">100%</div>
+                                <div class="text-[11px] sm:text-xs text-gray-400 font-medium mt-0.5">Trusted Service</div>
+                            </div>
+                            <div>
+                                <div class="font-display text-xl sm:text-2xl font-black text-brand-gold">Global</div>
+                                <div class="text-[11px] sm:text-xs text-gray-400 font-medium mt-0.5">PK &amp; Worldwide</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hero Logo Column -->
+                    <div class="w-full lg:w-2/5 flex justify-center">
+                        <div class="relative animate-float">
+                            <!-- Ambient Outer Glow -->
+                            <div class="absolute inset-0 rounded-full bg-brand-red/30 blur-3xl -z-10"></div>
+
+                            <!-- Glowing Gold Circular Frame -->
+                            <div class="w-64 h-64 sm:w-80 sm:h-80 lg:w-[22rem] lg:h-[22rem] rounded-full p-2.5 bg-gradient-to-br from-brand-goldLight via-brand-gold to-brand-goldDark shadow-gold-glow-lg">
+                                <div class="w-full h-full rounded-full overflow-hidden border-4 border-brand-black shadow-red-glow relative bg-brand-crimson">
+                                    <!-- Uploaded Image -->
+                                    <img
+                                        src="1001488911_2.jpg"
+                                        alt="AM Mobile Unlocking Service - 0332 1632494"
+                                        class="w-full h-full object-cover"
+                                        onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                                    >
+                                    <!-- Styled 3D Fallback Badge (shown only if image is missing) -->
+                                    <div class="hidden logo-3d-fallback w-full h-full flex flex-col items-center justify-center p-6 text-center select-none">
+                                        <span class="font-display text-4xl sm:text-5xl font-black text-amber-50 logo-text-3d leading-none">AM</span>
+                                        <span class="font-display text-3xl sm:text-4xl font-black text-amber-50 logo-text-3d leading-tight mt-0.5">MOBILE</span>
+                                        <div class="flex items-center justify-center gap-3 mt-2.5">
+                                            <div class="w-10 h-12 rounded-lg border-2 border-amber-100 bg-brand-crimson/80 flex items-center justify-center shadow-lg">
+                                                <i class="fa-solid fa-lock text-amber-100 text-base"></i>
+                                            </div>
+                                            <div class="text-left leading-tight">
+                                                <span class="block text-sm font-extrabold text-amber-50 logo-text-3d tracking-wide">UNLOCKING</span>
+                                                <span class="block text-sm font-extrabold text-amber-50 logo-text-3d tracking-wide">SERVICE</span>
+                                            </div>
+                                        </div>
+                                        <div class="mt-4 px-5 py-1.5 rounded-full bg-gradient-to-b from-red-600 to-red-900 border border-amber-200/70 shadow-lg">
+                                            <span class="text-sm font-extrabold tracking-widest text-amber-50">0332 1632494</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. GSM Tool Rentals Section (Searchable & Filterable) -->
+        <section id="rentals" class="py-16 sm:py-24 bg-brand-dark/75 border-y border-white/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-10">
+                    <span class="text-brand-gold text-xs font-bold uppercase tracking-[0.2em]">Instant Remote Logins</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-black text-white mt-2 mb-3">
+                        GSM Tool <span class="gold-gradient-text">Rentals</span>
+                    </h2>
+                    <p class="text-gray-400 text-sm sm:text-base">
+                        Search or filter by category below and click <strong class="text-white">Order Now</strong> to get an instant copy-ready order message for <strong class="text-brand-gold">0332 1632494</strong>.
+                    </p>
+                </div>
+
+                <!-- Search & Filter Bar -->
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4 max-w-4xl mx-auto mb-10">
+                    <div class="relative w-full md:w-1/2">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-brand-gold/80 text-sm"></i>
+                        <input
+                            type="text"
+                            id="toolSearch"
+                            placeholder="Search UnlockTool, DFT Pro, Chimera, AMT..."
+                            class="w-full pl-11 pr-4 py-3 rounded-xl bg-brand-card border border-brand-gold/30 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 transition"
+                        >
+                    </div>
+
+                    <div id="filterButtons" class="flex items-center gap-2 overflow-x-auto no-scrollbar w-full md:w-auto pb-1 md:pb-0">
+                        <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-brand-gold text-brand-black border border-brand-gold transition cursor-pointer">All Tools</button>
+                        <button data-filter="hourly" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-brand-card text-gray-300 border border-white/10 hover:border-brand-gold/50 transition cursor-pointer">Hourly Rent</button>
+                        <button data-filter="extended" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-brand-card text-gray-300 border border-white/10 hover:border-brand-gold/50 transition cursor-pointer">24h - 48h</button>
+                        <button data-filter="pro" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-brand-card text-gray-300 border border-white/10 hover:border-brand-gold/50 transition cursor-pointer">Pro Slots</button>
+                    </div>
+                </div>
+
+                <!-- Tools Grid -->
+                <div id="toolsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Empty Search State -->
+                <div id="noToolsMessage" class="hidden text-center py-12 rounded-2xl bg-brand-card/50 border border-white/10 mt-4">
+                    <i class="fa-solid fa-magnifying-glass text-brand-gold text-3xl mb-3"></i>
+                    <p class="text-white font-bold">No matching tool found</p>
+                    <p class="text-gray-400 text-sm mt-1">Click Order Now and message <span class="text-brand-gold font-semibold">0332 1632494</span> for custom tools.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. All Tools Activations & Lifetime Software Section -->
+        <section id="activations" class="py-16 sm:py-24 relative bg-gradient-to-b from-brand-crimson/15 via-brand-black to-brand-dark/80 border-b border-brand-gold/15">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-14">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-gold/15 border border-brand-gold/45 text-brand-gold text-xs font-bold uppercase tracking-widest mb-4">
+                        <i class="fa-solid fa-certificate"></i>
+                        Official Licenses &amp; Forensic Suites
+                    </div>
+                    <h2 class="font-display text-3xl sm:text-4xl font-black text-white mt-1 mb-3">
+                        All Tools Activations &amp; <span class="gold-gradient-text">Lifetime Software</span>
+                    </h2>
+                    <p class="text-gray-300 text-sm sm:text-base">
+                        Genuine forensic software, lifetime PC utilities, and official GSM tool activations with full support.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Activation 1 -->
+                    <div class="glass-panel border border-brand-gold/35 hover:border-brand-gold rounded-2xl p-6 flex flex-col justify-between transition duration-200 hover:-translate-y-1 hover:shadow-gold-glow group">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-brand-red to-brand-crimson border border-brand-gold/70 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-magnifying-glass-chart text-brand-gold text-xl"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-green-500/15 border border-green-400/50 text-green-300 text-[10px] font-bold uppercase tracking-wider">Available</span>
+                            </div>
+                            <h3 class="font-display text-lg font-extrabold text-white group-hover:text-brand-gold transition mb-2">
+                                Oxygen Forensic Activation
+                            </h3>
+                            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mb-5">
+                                Advanced forensic data extraction suite for mobile devices, cloud backups, and security bypass operations.
+                            </p>
+                        </div>
+                        <button onclick="openOrderModal('Oxygen Forensic Activation', 'Contact for Official Price')" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-brand-goldLight via-brand-gold to-brand-goldDark text-brand-black font-extrabold text-sm hover:brightness-110 transition cursor-pointer flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-key text-xs"></i>
+                            Order Now
+                        </button>
+                    </div>
+
+                    <!-- Activation 2 -->
+                    <div class="glass-panel border border-brand-gold/35 hover:border-brand-gold rounded-2xl p-6 flex flex-col justify-between transition duration-200 hover:-translate-y-1 hover:shadow-gold-glow group">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-brand-red to-brand-crimson border border-brand-gold/70 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-mobile-screen text-brand-gold text-xl"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-green-500/15 border border-green-400/50 text-green-300 text-[10px] font-bold uppercase tracking-wider">Available</span>
+                            </div>
+                            <h3 class="font-display text-lg font-extrabold text-white group-hover:text-brand-gold transition mb-2">
+                                MOBILedit Forensic Activation
+                            </h3>
+                            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mb-5">
+                                Complete mobile forensic &amp; bypass suite for physical extraction, deleted data recovery, and passcode unlocking.
+                            </p>
+                        </div>
+                        <button onclick="openOrderModal('MOBILedit Forensic Activation', 'Contact for Official Price')" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-brand-goldLight via-brand-gold to-brand-goldDark text-brand-black font-extrabold text-sm hover:brightness-110 transition cursor-pointer flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-key text-xs"></i>
+                            Order Now
+                        </button>
+                    </div>
+
+                    <!-- Activation 3 -->
+                    <div class="glass-panel border border-brand-gold/35 hover:border-brand-gold rounded-2xl p-6 flex flex-col justify-between transition duration-200 hover:-translate-y-1 hover:shadow-gold-glow group">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-brand-red to-brand-crimson border border-brand-gold/70 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-fingerprint text-brand-gold text-xl"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-green-500/15 border border-green-400/50 text-green-300 text-[10px] font-bold uppercase tracking-wider">Available</span>
+                            </div>
+                            <h3 class="font-display text-lg font-extrabold text-white group-hover:text-brand-gold transition mb-2">
+                                XRY Activation
+                            </h3>
+                            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mb-5">
+                                MSAB forensic solution for rapid, reliable data extraction and decoding across thousands of smartphone models.
+                            </p>
+                        </div>
+                        <button onclick="openOrderModal('XRY Activation', 'Contact for Official Price')" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-brand-goldLight via-brand-gold to-brand-goldDark text-brand-black font-extrabold text-sm hover:brightness-110 transition cursor-pointer flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-key text-xs"></i>
+                            Order Now
+                        </button>
+                    </div>
+
+                    <!-- Activation 4 -->
+                    <div class="glass-panel border border-brand-gold/35 hover:border-brand-gold rounded-2xl p-6 flex flex-col justify-between transition duration-200 hover:-translate-y-1 hover:shadow-gold-glow group">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-brand-red to-brand-crimson border border-brand-gold/70 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-download text-brand-gold text-xl"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-brand-gold/20 border border-brand-gold/60 text-brand-gold text-[10px] font-bold uppercase tracking-wider">Lifetime &bull; Available</span>
+                            </div>
+                            <h3 class="font-display text-lg font-extrabold text-white group-hover:text-brand-gold transition mb-2">
+                                IDM Lifetime Activation
+                            </h3>
+                            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mb-5">
+                                Internet Download Manager lifetime activation for full-speed downloads with zero fake-serial popups.
+                            </p>
+                        </div>
+                        <button onclick="openOrderModal('IDM Lifetime Activation', 'Contact for Lifetime Price')" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-brand-goldLight via-brand-gold to-brand-goldDark text-brand-black font-extrabold text-sm hover:brightness-110 transition cursor-pointer flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-key text-xs"></i>
+                            Order Now
+                        </button>
+                    </div>
+
+                    <!-- Activation 5 -->
+                    <div class="glass-panel border border-brand-gold/35 hover:border-brand-gold rounded-2xl p-6 flex flex-col justify-between transition duration-200 hover:-translate-y-1 hover:shadow-gold-glow group">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-brand-red to-brand-crimson border border-brand-gold/70 flex items-center justify-center shrink-0">
+                                    <i class="fa-brands fa-usb text-brand-gold text-xl"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-brand-gold/20 border border-brand-gold/60 text-brand-gold text-[10px] font-bold uppercase tracking-wider">Lifetime &bull; Available</span>
+                            </div>
+                            <h3 class="font-display text-lg font-extrabold text-white group-hover:text-brand-gold transition mb-2">
+                                USB Port Share Without Radmin VPN Lifetime
+                            </h3>
+                            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mb-5">
+                                Ultra-stable remote USB port sharing setup with lifetime access—no Radmin VPN required for remote unlocking.
+                            </p>
+                        </div>
+                        <button onclick="openOrderModal('USB Port Share Without Radmin VPN (Lifetime)', 'Contact for Lifetime Price')" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-brand-goldLight via-brand-gold to-brand-goldDark text-brand-black font-extrabold text-sm hover:brightness-110 transition cursor-pointer flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-key text-xs"></i>
+                            Order Now
+                        </button>
+                    </div>
+
+                    <!-- Activation 6 -->
+                    <div class="glass-panel border border-brand-red/50 hover:border-brand-gold rounded-2xl p-6 flex flex-col justify-between transition duration-200 hover:-translate-y-1 hover:shadow-red-glow group">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-brand-red to-brand-crimson border border-brand-gold/70 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-layer-group text-brand-gold text-xl"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-green-500/15 border border-green-400/50 text-green-300 text-[10px] font-bold uppercase tracking-wider">Available</span>
+                            </div>
+                            <h3 class="font-display text-lg font-extrabold text-white group-hover:text-brand-gold transition mb-2">
+                                All GSM Tool Activations &amp; Credits
+                            </h3>
+                            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mb-5">
+                                Official licenses, renewals, and server credits for UnlockTool, DFT Pro, Chimera, Pandora, TSM, AMT &amp; Hydra.
+                            </p>
+                        </div>
+                        <button onclick="openOrderModal('GSM Tool Activation / Credits', 'Contact for Wholesale Rate')" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-brand-red to-brand-crimson border border-brand-gold/50 text-white font-extrabold text-sm hover:from-brand-gold hover:to-brand-goldDark hover:text-brand-black transition cursor-pointer flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-key text-xs"></i>
+                            Order Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. PC & Additional Services Section -->
+        <section id="services" class="py-16 sm:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-14">
+                    <span class="text-brand-gold text-xs font-bold uppercase tracking-[0.2em]">Complete GSM Solutions</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-black text-white mt-2 mb-3">
+                        PC &amp; Additional <span class="gold-gradient-text">Services</span>
+                    </h2>
+                    <p class="text-gray-400 text-sm sm:text-base">
+                        Everything a mobile software technician, shop owner, or creator needs under one roof.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Service 1 -->
+                    <div class="bg-brand-card border border-white/10 hover:border-brand-gold/55 rounded-2xl p-6 transition hover:-translate-y-1 hover:shadow-red-glow flex flex-col">
+                        <div class="w-12 h-12 rounded-xl bg-brand-red/20 border border-brand-gold/30 flex items-center justify-center mb-5">
+                            <i class="fa-brands fa-windows text-brand-gold text-xl"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">
+                            Windows 7 / 10 / 11 GSM PC Setups
+                        </h3>
+                        <p class="text-xs sm:text-sm text-gray-400 leading-relaxed flex-grow">
+                            Optimized Windows setups with Antivirus &amp; Defender Off plus all MTK, Qualcomm, SPD &amp; Samsung drivers pre-installed.
+                        </p>
+                        <button onclick="openOrderModal('Windows 7/10/11 GSM PC Setup (Antivirus & Defender Off)', 'Contact for Rate')" class="mt-5 text-xs font-extrabold text-brand-gold hover:text-white inline-flex items-center gap-1.5 transition cursor-pointer">
+                            Order Service <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="bg-brand-card border border-white/10 hover:border-brand-gold/55 rounded-2xl p-6 transition hover:-translate-y-1 hover:shadow-red-glow flex flex-col">
+                        <div class="w-12 h-12 rounded-xl bg-brand-red/20 border border-brand-gold/30 flex items-center justify-center mb-5">
+                            <i class="fa-solid fa-microchip text-brand-gold text-xl"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">
+                            Dead Boot Firmware &amp; Tested Flash Files
+                        </h3>
+                        <p class="text-xs sm:text-sm text-gray-400 leading-relaxed flex-grow">
+                            100% tested dead boot repair files, dump files, and stock ROMs for Samsung, Xiaomi, Vivo, Oppo, Realme &amp; Infinix.
+                        </p>
+                        <button onclick="openOrderModal('Dead Boot Firmware & Tested Flash Files', 'Contact for Rate')" class="mt-5 text-xs font-extrabold text-brand-gold hover:text-white inline-flex items-center gap-1.5 transition cursor-pointer">
+                            Order Service <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="bg-brand-card border border-white/10 hover:border-brand-gold/55 rounded-2xl p-6 transition hover:-translate-y-1 hover:shadow-red-glow flex flex-col">
+                        <div class="w-12 h-12 rounded-xl bg-brand-red/20 border border-brand-gold/30 flex items-center justify-center mb-5">
+                            <i class="fa-brands fa-tiktok text-brand-gold text-xl"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">
+                            UK TikTok Accounts &amp; Website Creation
+                        </h3>
+                        <p class="text-xs sm:text-sm text-gray-400 leading-relaxed flex-grow">
+                            Monetization-ready UK TikTok accounts and custom responsive websites for GSM shops and digital businesses.
+                        </p>
+                        <button onclick="openOrderModal('UK TikTok Account / Website Creation', 'Contact for Rate')" class="mt-5 text-xs font-extrabold text-brand-gold hover:text-white inline-flex items-center gap-1.5 transition cursor-pointer">
+                            Order Service <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- Service 4 -->
+                    <div class="bg-brand-card border border-white/10 hover:border-brand-gold/55 rounded-2xl p-6 transition hover:-translate-y-1 hover:shadow-red-glow flex flex-col">
+                        <div class="w-12 h-12 rounded-xl bg-brand-red/20 border border-brand-gold/30 flex items-center justify-center mb-5">
+                            <i class="fa-solid fa-unlock text-brand-gold text-xl"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">
+                            Official Unlocking, FRP &amp; MDM Bypass
+                        </h3>
+                        <p class="text-xs sm:text-sm text-gray-400 leading-relaxed flex-grow">
+                            Fast remote FRP removal, MDM/KG bypass, and official unlocking services for all major Android &amp; iOS brands.
+                        </p>
+                        <button onclick="openOrderModal('Official Unlocking / FRP / MDM Bypass', 'Contact for Rate')" class="mt-5 text-xs font-extrabold text-brand-gold hover:text-white inline-flex items-center gap-1.5 transition cursor-pointer">
+                            Order Service <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. How It Works (3 Crisp Steps) -->
+        <section class="py-16 sm:py-24 bg-brand-dark/75 border-y border-white/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-brand-gold text-xs font-bold uppercase tracking-[0.2em]">Fast &amp; Simple Process</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-black text-white mt-2 mb-3">
+                        How It <span class="gold-gradient-text">Works</span>
+                    </h2>
+                    <p class="text-gray-400 text-sm sm:text-base">
+                        Get your rental login or activation in just 3 easy steps.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-brand-card border border-brand-gold/20 rounded-2xl p-8 text-center">
+                        <div class="w-14 h-14 mx-auto rounded-full bg-gradient-to-br from-brand-red to-brand-crimson border-2 border-brand-gold flex items-center justify-center font-display text-xl font-black text-brand-gold shadow-gold-glow mb-5">
+                            1
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-2">Choose Tool / Service</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            Select your required tool rental, activation, or PC service and copy the ready order message.
+                        </p>
+                    </div>
+
+                    <div class="bg-brand-card border border-brand-gold/20 rounded-2xl p-8 text-center">
+                        <div class="w-14 h-14 mx-auto rounded-full bg-gradient-to-br from-brand-red to-brand-crimson border-2 border-brand-gold flex items-center justify-center font-display text-xl font-black text-brand-gold shadow-gold-glow mb-5">
+                            2
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-2">Easy Payment</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            Pay securely via <strong class="text-brand-gold">Easypaisa / JazzCash / Bank / USDT</strong> and share your payment screenshot.
+                        </p>
+                    </div>
+
+                    <div class="bg-brand-card border border-brand-gold/20 rounded-2xl p-8 text-center">
+                        <div class="w-14 h-14 mx-auto rounded-full bg-gradient-to-br from-brand-red to-brand-crimson border-2 border-brand-gold flex items-center justify-center font-display text-xl font-black text-brand-gold shadow-gold-glow mb-5">
+                            3
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-2">Get Instant Delivery</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            Receive your login credentials or activation instantly on WhatsApp (<strong class="text-white">0332 1632494</strong>).
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Professional Contact / Order CTA Banner -->
+        <section id="contact" class="py-16 sm:py-24">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="rounded-3xl bg-gradient-to-br from-brand-crimson/90 via-brand-card to-brand-black border border-brand-gold/45 p-8 sm:p-14 text-center shadow-red-glow relative overflow-hidden">
+                    <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-brand-gold/10 blur-3xl"></div>
+                    <div class="relative z-10">
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-black/50 border border-brand-gold/40 text-brand-gold text-xs font-bold uppercase tracking-widest mb-5">
+                            <i class="fa-brands fa-whatsapp text-green-400"></i> 24/7 Support Line
+                        </span>
+                        <h2 class="font-display text-2xl sm:text-4xl font-black text-white mb-3">
+                            Ready to Order on <span class="gold-gradient-text">Website?</span>
+                        </h2>
+                        <p class="text-gray-200 text-sm sm:text-base max-w-2xl mx-auto mb-8">
+                            Get instant tool rentals, lifetime activations, and reseller rates directly from AM Mobile Unlocking Service (AM SOFTWEAR).
+                        </p>
+
+                        <!-- Prominent Button with Number Directly Underneath -->
+                        <div class="flex flex-col items-center justify-center gap-4">
+                            <button
+                                onclick="openOrderModal('Instant Order from Website Banner', 'Best Available Rate')"
+                                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-10 py-4 rounded-xl bg-gradient-to-r from-brand-goldLight via-brand-gold to-brand-goldDark text-brand-black font-display font-extrabold text-base shadow-gold-glow hover:brightness-110 active:scale-[0.98] transition cursor-pointer"
+                            >
+                                <i class="fa-solid fa-bolt"></i>
+                                Ready to Order on Website?
+                            </button>
+
+                            <div class="flex flex-col sm:flex-row items-center gap-3 mt-1">
+                                <span class="font-display text-2xl sm:text-3xl font-black tracking-widest text-brand-gold">
+                                    0332 1632494
+                                </span>
+                                <button
+                                    onclick="copyPhoneNumber()"
+                                    class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-black/70 border border-brand-gold/50 text-white text-xs font-bold hover:bg-brand-gold hover:text-brand-black transition cursor-pointer"
+                                >
+                                    <i class="fa-regular fa-copy"></i>
+                                    Copy Number
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 8. Footer -->
+    <footer class="bg-brand-black border-t border-brand-gold/20 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-center md:text-left">
+                    <div class="font-display text-lg font-extrabold text-white">
+                        AM Mobile Unlocking Service <span class="text-brand-gold">(AM SOFTWEAR)</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-gray-400 mt-1">
+                        Official WhatsApp: <strong class="text-brand-gold tracking-wider">0332 1632494</strong> (+92 332 1632494)
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-6 text-xs sm:text-sm text-gray-400">
+                    <a href="#home" class="hover:text-brand-gold transition">Home</a>
+                    <a href="#rentals" class="hover:text-brand-gold transition">Tool Rentals</a>
+                    <a href="#activations" class="hover:text-brand-gold transition">Activations</a>
+                    <a href="#services" class="hover:text-brand-gold transition">PC &amp; Services</a>
+                    <a href="#contact" class="hover:text-brand-gold transition">Contact</a>
+                </div>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="text-xs text-gray-500 text-center sm:text-left">
+                    &copy; 2026 AM Mobile Unlocking Service (AM SOFTWEAR). All Rights Reserved.
+                </div>
+
+                <!-- POWERED BY AMIR Badge -->
+                <div class="inline-flex items-center gap-2 px-5 py-1.5 rounded-full bg-gradient-to-r from-brand-crimson/90 via-brand-red/75 to-brand-crimson/90 border border-brand-gold/80 shadow-gold-glow">
+                    <i class="fa-solid fa-crown text-brand-gold text-xs"></i>
+                    <span class="font-display text-xs font-black tracking-[0.2em] uppercase gold-gradient-text">
+                        POWERED BY AMIR
+                    </span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Order / Copy Message Modal (No external wa.me URLs) -->
+    <div id="orderModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="modal-animate w-full max-w-md bg-brand-card border border-brand-gold/55 rounded-2xl p-6 shadow-gold-glow-lg relative">
+            <button onclick="closeOrderModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white transition cursor-pointer" aria-label="Close Modal">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-11 h-11 rounded-xl bg-green-500/15 border border-green-400/50 flex items-center justify-center shrink-0">
+                    <i class="fa-brands fa-whatsapp text-green-400 text-2xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-display text-lg font-extrabold text-white">Order on Website</h3>
+                    <p class="text-xs text-brand-gold font-bold tracking-wider">WhatsApp: 0332 1632494 (+92 332 1632494)</p>
+                </div>
+            </div>
+
+            <label for="orderMessageText" class="block text-xs font-semibold text-gray-300 mb-2">
+                Copy this ready order message &amp; send on WhatsApp:
+            </label>
+            <textarea
+                id="orderMessageText"
+                rows="4"
+                class="w-full p-3.5 rounded-xl bg-brand-black border border-white/15 text-sm text-gray-100 focus:outline-none focus:border-brand-gold resize-none"
+                readonly
+            ></textarea>
+
+            <div class="mt-4 py-2.5 px-4 rounded-xl bg-brand-black/90 border border-brand-gold/35 flex items-center justify-between">
+                <span class="text-xs text-gray-400 font-medium">Official Number</span>
+                <span class="font-display text-base font-black text-brand-gold tracking-widest">0332 1632494</span>
+            </div>
+
+            <div class="mt-5 flex flex-col sm:flex-row gap-3">
+                <button onclick="copyOrderMessage()" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-brand-goldLight via-brand-gold to-brand-goldDark text-brand-black font-extrabold text-sm hover:brightness-110 transition cursor-pointer">
+                    <i class="fa-regular fa-copy"></i>
+                    Copy Order Message
+                </button>
+                <button onclick="copyPhoneNumber()" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-brand-black border border-brand-gold/50 text-white font-bold text-sm hover:bg-white/5 transition cursor-pointer">
+                    Copy Number
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification (replaces alert) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden items-center gap-2.5 px-5 py-3 rounded-xl bg-brand-black border border-brand-gold text-white text-sm font-bold shadow-gold-glow">
+        <i class="fa-solid fa-circle-check text-green-400"></i>
+        <span id="toastMessage">Copied!</span>
+    </div>
+
+    <!-- Application Script -->
+    <script>
+        // GSM Tool Rentals Dataset
+        const toolsData = [
+            {
+                name: 'UnlockTool',
+                duration: '6 Hours',
+                price: '~Rs. 100 - 150',
+                category: 'hourly',
+                tag: 'Most Popular',
+                icon: 'fa-unlock-keyhole',
+                desc: 'FRP, flash, bootloader, Mi Account, Oppo, Vivo & Samsung servicing.'
+            },
+            {
+                name: 'DFT Pro Tool',
+                duration: '48 Hours',
+                price: '~Rs. 330 - 450',
+                category: 'extended',
+                tag: 'Best Value',
+                icon: 'fa-screwdriver-wrench',
+                desc: 'Xiaomi, MTK, Qualcomm & Unisoc flashing, repair & FRP bypass.'
+            },
+            {
+                name: 'Chimera Pro Tool',
+                duration: 'Remote Slot',
+                price: 'Contact for Price',
+                category: 'pro',
+                tag: 'Pro Service',
+                icon: 'fa-shield-halved',
+                desc: 'Advanced Samsung, Huawei, Xiaomi, LG & Motorola remote servicing.'
+            },
+            {
+                name: 'Pandora Tool',
+                duration: 'Remote Slot',
+                price: 'Contact for Price',
+                category: 'pro',
+                tag: 'MTK Specialist',
+                icon: 'fa-box-open',
+                desc: 'Powerful MTK flashing, FRP, bootloader & network repair tool.'
+            },
+            {
+                name: 'TSM Tool Pro',
+                duration: '5 Hours',
+                price: '~Rs. 150 - 300',
+                category: 'hourly',
+                tag: 'Fast MDM/FRP',
+                icon: 'fa-mobile-screen-button',
+                desc: 'Infinix, Tecno, Itel MDM bypass, FRP, Qualcomm & MTK models.'
+            },
+            {
+                name: 'AMT (Android Multi Tool)',
+                duration: '2 - 3 Hours',
+                price: '~Rs. 150 - 250',
+                category: 'hourly',
+                tag: 'Budget Pick',
+                icon: 'fa-bolt',
+                desc: 'Vivo, Oppo, Realme, Mi & Transsion FRP, flash & auth support.'
+            },
+            {
+                name: 'TFM Tool Pro',
+                duration: '5 - 6 Hours',
+                price: '~Rs. 150 - 250',
+                category: 'hourly',
+                tag: 'Multi Brand',
+                icon: 'fa-layer-group',
+                desc: 'SPD/Unisoc, MTK & Qualcomm flashing, factory reset & FRP.'
+            },
+            {
+                name: 'Hydra Tool',
+                duration: '24 - 36 Hours',
+                price: '~Rs. 200 - 350',
+                category: 'extended',
+                tag: 'Long Duration',
+                icon: 'fa-dragon',
+                desc: 'Complete MTK, Qualcomm & Unisoc repair and flashing suite.'
+            }
+        ];
+
+        const toolsGrid = document.getElementById('toolsGrid');
+        const noToolsMessage = document.getElementById('noToolsMessage');
+        const toolSearch = document.getElementById('toolSearch');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        let activeFilter = 'all';
+
+        function renderTools() {
+            const query = toolSearch.value.trim().toLowerCase();
+            const filtered = toolsData.filter(tool => {
+                const matchesFilter = activeFilter === 'all' || tool.category === activeFilter;
+                const matchesQuery =
+                    tool.name.toLowerCase().includes(query) ||
+                    tool.desc.toLowerCase().includes(query) ||
+                    tool.tag.toLowerCase().includes(query);
+                return matchesFilter && matchesQuery;
+            });
+
+            if (filtered.length === 0) {
+                toolsGrid.innerHTML = '';
+                noToolsMessage.classList.remove('hidden');
+                return;
+            }
+
+            noToolsMessage.classList.add('hidden');
+            toolsGrid.innerHTML = filtered.map(tool => `
+                <div class="bg-brand-card hover:bg-brand-cardHover border border-white/10 hover:border-brand-gold/65 rounded-2xl p-5 flex flex-col justify-between transition duration-200 hover:-translate-y-1 hover:shadow-red-glow group">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-red/30 to-brand-crimson/55 border border-brand-gold/35 flex items-center justify-center shrink-0">
+                                <i class="fa-solid ${tool.icon} text-brand-gold text-lg"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-brand-red/20 border border-brand-gold/35 text-brand-gold text-[10px] font-bold uppercase tracking-wider">
+                                ${tool.tag}
+                            </span>
+                        </div>
+                        <h3 class="font-display text-lg font-extrabold text-white group-hover:text-brand-gold transition">
+                            ${tool.name}
+                        </h3>
+                        <div class="text-xs font-semibold text-gray-400 mt-1 mb-3 flex items-center gap-1.5">
+                            <i class="fa-regular fa-clock text-brand-gold"></i>
+                            ${tool.duration}
+                        </div>
+                        <p class="text-xs text-gray-400 leading-relaxed mb-5">
+                            ${tool.desc}
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10">
+                        <div class="font-display text-base font-black text-brand-gold mb-3">${tool.price}</div>
+                        <button
+                            onclick="openOrderModal('${tool.name} (${tool.duration})', '${tool.price}')"
+                            class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-brand-red to-brand-crimson border border-brand-gold/45 text-white font-bold text-sm hover:from-brand-gold hover:to-brand-goldDark hover:text-brand-black transition cursor-pointer flex items-center justify-center gap-2"
+                        >
+                            <i class="fa-solid fa-bolt text-xs"></i>
+                            Order Now
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Search & Filter Events
+        toolSearch.addEventListener('input', renderTools);
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                activeFilter = btn.dataset.filter;
+                filterButtons.forEach(b => {
+                    b.classList.remove('active', 'bg-brand-gold', 'text-brand-black', 'border-brand-gold');
+                    b.classList.add('bg-brand-card', 'text-gray-300', 'border-white/10');
+                });
+                btn.classList.add('active', 'bg-brand-gold', 'text-brand-black', 'border-brand-gold');
+                btn.classList.remove('bg-brand-card', 'text-gray-300', 'border-white/10');
+                renderTools();
+            });
+        });
+
+        // Initial render
+        renderTools();
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Order Modal Logic
+        const orderModal = document.getElementById('orderModal');
+        const orderMessageText = document.getElementById('orderMessageText');
+
+        function openOrderModal(itemName, price) {
+            orderMessageText.value =
+                `Assalam-o-Alaikum AM Mobile Unlocking Service (AM SOFTWEAR)!\n` +
+                `I want to order: ${itemName}\n` +
+                `Price: ${price}\n` +
+                `Please share payment details (Easypaisa / JazzCash / Bank / USDT).`;
+            orderModal.classList.remove('hidden');
+        }
+
+        function closeOrderModal() {
+            orderModal.classList.add('hidden');
+        }
+
+        orderModal.addEventListener('click', (e) => {
+            if (e.target === orderModal) closeOrderModal();
+        });
+
+        // Clipboard Copy Helper
+        function copyText(text, message) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                showToast(message);
+            } catch (err) {
+                showToast('Please copy manually.');
+            }
+            document.body.removeChild(temp);
+        }
+
+        function copyOrderMessage() {
+            copyText(orderMessageText.value, 'Order message copied! Send to 0332 1632494.');
+        }
+
+        function copyPhoneNumber() {
+            copyText('0332 1632494', 'Number 0332 1632494 copied!');
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2800);
+        }
+    </script>
+</body>
+</html>
+``````html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AM Mobile Unlocking Service | AM SOFTWEAR</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            black: '#070404',
+                            dark: '#100707',
+                            card: '#160b0b',
+                            cardHover: '#1f0f0f',
+                            red: '#c91414',
+                            crimson: '#7d0808',
+                            gold: '#f5c542',
+                            goldLight: '#ffe885',
+                            goldDark: '#b38108',
+                        }
+                    },
+                    boxShadow: {
+                        'gold-glow': '0 0 28px rgba(245, 197, 66, 0.25)',
+                        'gold-glow-lg': '0 0 45px rgba(245, 197, 66, 0.35)',
+                        'red-glow': '0 0 32px rgba(201, 20, 20, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #070404;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+        /* High-tech subtle grid + ambient glow */
+        .bg-tech-grid {
+            background-image:
+                radial-gradient(circle at 20% 0%, rgba(201, 20, 20, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 80% 15%, rgba(245, 197, 66, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 50% 85%, rgba(125, 8, 8, 0.16) 0%, transparent 50%),
+                linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+        }
+        .glass-panel {
+            background: rgba(22, 11, 11, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        .gold-gradient-text {
+            background: linear-gradient(95deg, #fff2b2 0%, #f5c542 45%, #d19613 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* 3D Fallback Logo Badge */
+        .logo-3d-fallback {
+            background: radial-gradient(circle at 30% 25%, #e51d1d 0%, #990808 65%, #4d0202 100%);
+            box-shadow: inset 0 6px 18px rgba(255, 180, 180, 0.35), inset 0 -10px 25px rgba(0, 0, 0, 0.75);
+        }
+        .logo-text-3d {
+            text-shadow: 0 2px 0 #6e0404, 0 5px 12px rgba(0, 0, 0, 0.8);
+        }
+        /* Floating subtle animation for hero logo */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+        /* Modal animation */
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.94) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-animate {
+            animation: modalPop 0.22s ease-out forwards;
+        }
+        /* Hide scrollbar on filter pills */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-tech-grid min-h-screen flex flex-col font-sans antialiased selection:bg-brand-gold selection:text-brand-black">
+
+    <!-- 1. Sticky Glassmorphic Navbar -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-brand-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand -->
+                <a href="#home" class="flex items-center gap-3 group shrink-0">
+                    <div class="w-11 h-11 rounded-full p-0.5 bg-gradient-to-br from-brand-goldLight via-brand-gold to-brand-goldDark shadow-gold-glow">
+                        <div class="w-full h-full rounded-full bg-brand-crimson overflow-hidden flex items-center justify-center">
+                            <img
+                                src="1001488911_2.jpg"
+                                alt="AM Mobile Logo"
+                                class="w-full h-full object-cover"
+                                onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                            >
+                            <i class="hidden fa-solid fa-unlock-keyhole text-brand-gold text-sm"></i>
+                        </div>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block font-display text-sm sm:text-base font-extrabold tracking-tight text-white group-hover:text-brand-gold transition">
+                            AM Mobile Unlocking Service
+                        </span>
+                        <span class="block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-brand-gold/90">
+                            AM SOFTWEAR
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-gray-300">
+                    <a href="#home" class="hover:text-brand-gold transition">Home</a>
+                    <a href="#rentals" class="hover:text-brand-gold transition">Tool Rentals</a>
+                    <a href="#activations" class="hover:text-brand-gold transition">Activations</a>
+                    <a href="#services" class="hover:text-brand-gold transition">PC &amp; Services</a>
+                    <a href="#contact" class="hover:text-brand-gold transition">Contact</a>
+                </nav>
+
+                <!-- Right CTA Button -->
+                <div class="flex items-center gap-3">
+                    <button
+                        onclick="openOrderModal('Website Order / Instant Tool Inquiry', 'Contact for Best Rate')"
+                        class="inline-flex flex-col items-center justify-center px-4 py-1.5 rounded-xl bg-gradient-to-r from-brand-red to-brand-crimson border border-brand-gold/60 text-white shadow-red-glow hover:shadow-gold-glow hover:scale-[1.02] active:scale-[0.98] transition cursor-pointer"
+                    >
+                        <span class="text-xs sm:text-sm font-extrabold leading-tight flex items-center gap-1.5">
+                            <i class="fa-solid fa-bolt text-brand-gold text-[11px]"></i>
+                            Order Now
+                        </span>
+                        <span class="text-[10px] font-bold tracking-wider text-brand-goldLight leading-tight">
+                            0332 1632494
+                        </span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobileMenuBtn" class="lg:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-gray-200 hover:text-brand-gold hover:border-brand-gold/40 transition cursor-pointer" aria-label="Toggle Menu">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Dropdown Menu -->
+            <div id="mobileMenu" class="hidden lg:hidden pb-4 pt-2 border-t border-white/10">
+                <nav class="flex flex-col gap-1.5 text-sm font-medium text-gray-300">
+                    <a href="#home" class="px-3 py-2.5 rounded-lg hover:bg-white/5 hover:text-brand-gold transition mobile-link">Home</a>
+                    <a href="#rentals" class="px-3 py-2.5 rounded-lg hover:bg-white/5 hover:text-brand-gold transition mobile-link">Tool Rentals</a>
+                    <a href="#activations" class="px-3 py-2.5 rounded-lg hover:bg-white/5 hover:text-brand-gold transition mobile-link">Activations</a>
+                    <a href="#services" class="px-3 py-2.5 rounded-lg hover:bg-white/5 hover:text-brand-gold transition mobile-link">PC &amp; Services</a>
+                    <a href="#contact" class="px-3 py-2.5 rounded-lg hover:bg-white/5 hover:text-brand-gold transition mobile-link">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+
+        <!-- 2. Hero Section -->
+        <section id="home" class="relative py-14 sm:py-20 lg:py-24 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col-reverse lg:flex-row items-center justify-between gap-12 lg:gap-16">
+
+                    <!-- Hero Text Column -->
+                    <div class="w-full lg:w-3/5 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-brand-red/20 border border-brand-gold/40 text-brand-gold text-xs font-bold uppercase tracking-wider mb-6">
+                            <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                            Official AM SOFTWEAR Hub &bull; 24/7 Active
+                        </div>
+
+                        <h1 class="font-display text-3xl sm:text-5xl lg:text-[3.5rem] font-black tracking-tight text-white leading-[1.12] mb-5">
+                            Professional GSM Tool Rentals, Activations &amp; <span class="gold-gradient-text">Unlocking Services</span>
+                        </h1>
+
+                        <p class="text-sm sm:text-lg text-gray-300 font-medium max-w-2xl mx-auto lg:mx-0 mb-8 flex flex-wrap items-center justify-center lg:justify-start gap-x-2.5 gap-y-1">
+                            <span class="text-brand-gold font-semibold">24/7 Instant Delivery</span>
+                            <span class="text-gray-600">&bull;</span>
+                            <span>Trusted Software Solutions</span>
+                            <span class="text-gray-600">&bull;</span>
+                            <span>Pakistan &amp; Worldwide</span>
+                        </p>
+
+                        <!-- Hero CTA Buttons -->
+                        <div class="flex flex-col sm:flex-row items-center sm:items-start justify-center lg:justify-start gap-4">
+                            <a href="#rentals" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-gradient-to-r from-brand-goldLight via-brand-gold to-brand-goldDark text-brand-black font-display font-extrabold text-sm sm:text-base shadow-gold-glow hover:brightness-110 active:scale-[0.98] transition">
+                                <i class="fa-solid fa-bolt"></i>
+                                Rent a Tool Now
+                            </a>
+
+                            <!-- Order on Website Button with Phone Number Directly Underneath -->
+                            <div class="w-full sm:w-auto flex flex-col items-center">
+                                <button
+                                    onclick="openOrderModal('General Website Order / Tool Rental / Activation', 'Best Available Rate')"
+                                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-gradient-to-r from-brand-red to-brand-crimson border border-brand-gold/60 text-white font-display font-extrabold text-sm sm:text-base shadow-red-glow hover:shadow-gold-glow hover:brightness-110 active:scale-[0.98] transition cursor-pointer"
+                                >
+                                    <i class="fa-brands fa-whatsapp text-green-400 text-lg"></i>
+                                    Order on Website
+                                </button>
+                                <button
+                                    onclick="copyPhoneNumber()"
+                                    class="mt-2 inline-flex items-center gap-1.5 text-sm sm:text-base font-extrabold tracking-widest text-brand-gold hover:text-brand-goldLight transition cursor-pointer"
+                                    title="Click to copy number"
+                                >
+                                    <i class="fa-brands fa-whatsapp text-green-400 text-xs"></i>
+                                    0332 1632494
+                                    <i class="fa-regular fa-copy text-[11px] opacity-75"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Quick Highlights -->
+                        <div class="grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 mt-10 pt-8 border-t border-white/10">
+                            <div>
+                                <div class="font-display text-xl sm:text-2xl font-black text-brand-gold">24/7</div>
+                                <div class="text-[11px] sm:text-xs text-gray-400 font-medium mt-0.5">Instant Delivery</div>
+                            </div>
+                            <div>
+                                <div class="font-display text-xl sm:text-2xl font-black text-white">100%</div>
+                                <div class="text-[11px] sm:text-xs text-gray-400 font-medium mt-0.5">Trusted Service</div>
+                            </div>
+                            <div>
+                                <div class="font-display text-xl sm:text-2xl font-black text-brand-gold">Global</div>
+                                <div class="text-[11px] sm:text-xs text-gray-400 font-medium mt-0.5">PK &amp; Worldwide</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hero Logo Column -->
+                    <div class="w-full lg:w-2/5 flex justify-center">
+                        <div class="relative animate-float">
+                            <!-- Ambient Outer Glow -->
+                            <div class="absolute inset-0 rounded-full bg-brand-red/30 blur-3xl -z-10"></div>
+
+                            <!-- Glowing Gold Circular Frame -->
+                            <div class="w-64 h-64 sm:w-80 sm:h-80 lg:w-[22rem] lg:h-[22rem] rounded-full p-2.5 bg-gradient-to-br from-brand-goldLight via-brand-gold to-brand-goldDark shadow-gold-glow-lg">
+                                <div class="w-full h-full rounded-full overflow-hidden border-4 border-brand-black shadow-red-glow relative bg-brand-crimson">
+                                    <!-- Uploaded Image -->
+                                    <img
+                                        src="1001488911_2.jpg"
+                                        alt="AM Mobile Unlocking Service - 0332 1632494"
+                                        class="w-full h-full object-cover"
+                                        onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                                    >
+                                    <!-- Styled 3D Fallback Badge (shown only if image is missing) -->
+                                    <div class="hidden logo-3d-fallback w-full h-full flex flex-col items-center justify-center p-6 text-center select-none">
+                                        <span class="font-display text-4xl sm:text-5xl font-black text-amber-50 logo-text-3d leading-none">AM</span>
+                                        <span class="font-display text-3xl sm:text-4xl font-black text-amber-50 logo-text-3d leading-tight mt-0.5">MOBILE</span>
+                                        <div class="flex items-center justify-center gap-3 mt-2.5">
+                                            <div class="w-10 h-12 rounded-lg border-2 border-amber-100 bg-brand-crimson/80 flex items-center justify-center shadow-lg">
+                                                <i class="fa-solid fa-lock text-amber-100 text-base"></i>
+                                            </div>
+                                            <div class="text-left leading-tight">
+                                                <span class="block text-sm font-extrabold text-amber-50 logo-text-3d tracking-wide">UNLOCKING</span>
+                                                <span class="block text-sm font-extrabold text-amber-50 logo-text-3d tracking-wide">SERVICE</span>
+                                            </div>
+                                        </div>
+                                        <div class="mt-4 px-5 py-1.5 rounded-full bg-gradient-to-b from-red-600 to-red-900 border border-amber-200/70 shadow-lg">
+                                            <span class="text-sm font-extrabold tracking-widest text-amber-50">0332 1632494</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. GSM Tool Rentals Section (Searchable & Filterable) -->
+        <section id="rentals" class="py-16 sm:py-24 bg-brand-dark/75 border-y border-white/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-10">
+                    <span class="text-brand-gold text-xs font-bold uppercase tracking-[0.2em]">Instant Remote Logins</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-black text-white mt-2 mb-3">
+                        GSM Tool <span class="gold-gradient-text">Rentals</span>
+                    </h2>
+                    <p class="text-gray-400 text-sm sm:text-base">
+                        Search or filter by category below and click <strong class="text-white">Order Now</strong> to get an instant copy-ready order message for <strong class="text-brand-gold">0332 1632494</strong>.
+                    </p>
+                </div>
+
+                <!-- Search & Filter Bar -->
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4 max-w-4xl mx-auto mb-10">
+                    <div class="relative w-full md:w-1/2">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-brand-gold/80 text-sm"></i>
+                        <input
+                            type="text"
+                            id="toolSearch"
+                            placeholder="Search UnlockTool, DFT Pro, Chimera, AMT..."
+                            class="w-full pl-11 pr-4 py-3 rounded-xl bg-brand-card border border-brand-gold/30 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 transition"
+                        >
+                    </div>
+
+                    <div id="filterButtons" class="flex items-center gap-2 overflow-x-auto no-scrollbar w-full md:w-auto pb-1 md:pb-0">
+                        <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-brand-gold text-brand-black border border-brand-gold transition cursor-pointer">All Tools</button>
+                        <button data-filter="hourly" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-brand-card text-gray-300 border border-white/10 hover:border-brand-gold/50 transition cursor-pointer">Hourly Rent</button>
+                        <button data-filter="extended" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-brand-card text-gray-300 border border-white/10 hover:border-brand-gold/50 transition cursor-pointer">24h - 48h</button>
+                        <button data-filter="pro" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-brand-card text-gray-300 border border-white/10 hover:border-brand-gold/50 transition cursor-pointer">Pro Slots</button>
+                    </div>
+                </div>
+
+                <!-- Tools Grid -->
+                <div id="toolsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Empty Search State -->
+                <div id="noToolsMessage" class="hidden text-center py-12 rounded-2xl bg-brand-card/50 border border-white/10 mt-4">
+                    <i class="fa-solid fa-magnifying-glass text-brand-gold text-3xl mb-3"></i>
+                    <p class="text-white font-bold">No matching tool found</p>
+                    <p class="text-gray-400 text-sm mt-1">Click Order Now and message <span class="text-brand-gold font-semibold">0332 1632494</span> for custom tools.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. All Tools Activations & Lifetime Software Section -->
+        <section id="activations" class="py-16 sm:py-24 relative bg-gradient-to-b from-brand-crimson/15 via-brand-black to-brand-dark/80 border-b border-brand-gold/15">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-14">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-gold/15 border border-brand-gold/45 text-brand-gold text-xs font-bold uppercase tracking-widest mb-4">
+                        <i class="fa-solid fa-certificate"></i>
+                        Official Licenses &amp; Forensic Suites
+                    </div>
+                    <h2 class="font-display text-3xl sm:text-4xl font-black text-white mt-1 mb-3">
+                        All Tools Activations &amp; <span class="gold-gradient-text">Lifetime Software</span>
+                    </h2>
+                    <p class="text-gray-300 text-sm sm:text-base">
+                        Genuine forensic software, lifetime PC utilities, and official GSM tool activations with full support.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Activation 1 -->
+                    <div class="glass-panel border border-brand-gold/35 hover:border-brand-gold rounded-2xl p-6 flex flex-col justify-between transition duration-200 hover:-translate-y-1 hover:shadow-gold-glow group">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-brand-red to-brand-crimson border border-brand-gold/70 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-magnifying-glass-chart text-brand-gold text-xl"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-green-500/15 border border-green-400/50 text-green-300 text-[10px] font-bold uppercase tracking-wider">Available</span>
+                            </div>
+                            <h3 class="font-display text-lg font-extrabold text-white group-hover:text-brand-gold transition mb-2">
+                                Oxygen Forensic Activation
+                            </h3>
+                            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mb-5">
+                                Advanced forensic data extraction suite for mobile devices, cloud backups, and security bypass operations.
+                            </p>
+                        </div>
+                        <button onclick="openOrderModal('Oxygen Forensic Activation', 'Contact for Official Price')" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-brand-goldLight via-brand-gold to-brand-goldDark text-brand-black font-extrabold text-sm hover:brightness-110 transition cursor-pointer flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-key text-xs"></i>
+                            Order Now
+                        </button>
+                    </div>
+
+                    <!-- Activation 2 -->
+                    <div class="glass-panel border border-brand-gold/35 hover:border-brand-gold rounded-2xl p-6 flex flex-col justify-between transition duration-200 hover:-translate-y-1 hover:shadow-gold-glow group">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-brand-red to-brand-crimson border border-brand-gold/70 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-mobile-screen text-brand-gold text-xl"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-green-500/15 border border-green-400/50 text-green-300 text-[10px] font-bold uppercase tracking-wider">Available</span>
+                            </div>
+                            <h3 class="font-display text-lg font-extrabold text-white group-hover:text-brand-gold transition mb-2">
+                                MOBILedit Forensic Activation
+                            </h3>
+                            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mb-5">
+                                Complete mobile forensic &amp; bypass suite for physical extraction, deleted data recovery, and passcode unlocking.
+                            </p>
+                        </div>
+                        <button onclick="openOrderModal('MOBILedit Forensic Activation', 'Contact for Official Price')" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-brand-goldLight via-brand-gold to-brand-goldDark text-brand-black font-extrabold text-sm hover:brightness-110 transition cursor-pointer flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-key text-xs"></i>
+                            Order Now
+                        </button>
+                    </div>
+
+                    <!-- Activation 3 -->
+                    <div class="glass-panel border border-brand-gold/35 hover:border-brand-gold rounded-2xl p-6 flex flex-col justify-between transition duration-200 hover:-translate-y-1 hover:shadow-gold-glow group">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-brand-red to-brand-crimson border border-brand-gold/70 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-fingerprint text-brand-gold text-xl"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-green-500/15 border border-green-400/50 text-green-300 text-[10px] font-bold uppercase tracking-wider">Available</span>
+                            </div>
+                            <h3 class="font-display text-lg font-extrabold text-white group-hover:text-brand-gold transition mb-2">
+                                XRY Activation
+                            </h3>
+                            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mb-5">
+                                MSAB forensic solution for rapid, reliable data extraction and decoding across thousands of smartphone models.
+                            </p>
+                        </div>
+                        <button onclick="openOrderModal('XRY Activation', 'Contact for Official Price')" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-brand-goldLight via-brand-gold to-brand-goldDark text-brand-black font-extrabold text-sm hover:brightness-110 transition cursor-pointer flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-key text-xs"></i>
+                            Order Now
+                        </button>
+                    </div>
+
+                    <!-- Activation 4 -->
+                    <div class="glass-panel border border-brand-gold/35 hover:border-brand-gold rounded-2xl p-6 flex flex-col justify-between transition duration-200 hover:-translate-y-1 hover:shadow-gold-glow group">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-brand-red to-brand-crimson border border-brand-gold/70 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-download text-brand-gold text-xl"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-brand-gold/20 border border-brand-gold/60 text-brand-gold text-[10px] font-bold uppercase tracking-wider">Lifetime &bull; Available</span>
+                            </div>
+                            <h3 class="font-display text-lg font-extrabold text-white group-hover:text-brand-gold transition mb-2">
+                                IDM Lifetime Activation
+                            </h3>
+                            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mb-5">
+                                Internet Download Manager lifetime activation for full-speed downloads with zero fake-serial popups.
+                            </p>
+                        </div>
+                        <button onclick="openOrderModal('IDM Lifetime Activation', 'Contact for Lifetime Price')" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-brand-goldLight via-brand-gold to-brand-goldDark text-brand-black font-extrabold text-sm hover:brightness-110 transition cursor-pointer flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-key text-xs"></i>
+                            Order Now
+                        </button>
+                    </div>
+
+                    <!-- Activation 5 -->
+                    <div class="glass-panel border border-brand-gold/35 hover:border-brand-gold rounded-2xl p-6 flex flex-col justify-between transition duration-200 hover:-translate-y-1 hover:shadow-gold-glow group">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-brand-red to-brand-crimson border border-brand-gold/70 flex items-center justify-center shrink-0">
+                                    <i class="fa-brands fa-usb text-brand-gold text-xl"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-brand-gold/20 border border-brand-gold/60 text-brand-gold text-[10px] font-bold uppercase tracking-wider">Lifetime &bull; Available</span>
+                            </div>
+                            <h3 class="font-display text-lg font-extrabold text-white group-hover:text-brand-gold transition mb-2">
+                                USB Port Share Without Radmin VPN Lifetime
+                            </h3>
+                            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mb-5">
+                                Ultra-stable remote USB port sharing setup with lifetime access—no Radmin VPN required for remote unlocking.
+                            </p>
+                        </div>
+                        <button onclick="openOrderModal('USB Port Share Without Radmin VPN (Lifetime)', 'Contact for Lifetime Price')" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-brand-goldLight via-brand-gold to-brand-goldDark text-brand-black font-extrabold text-sm hover:brightness-110 transition cursor-pointer flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-key text-xs"></i>
+                            Order Now
+                        </button>
+                    </div>
+
+                    <!-- Activation 6 -->
+                    <div class="glass-panel border border-brand-red/50 hover:border-brand-gold rounded-2xl p-6 flex flex-col justify-between transition duration-200 hover:-translate-y-1 hover:shadow-red-glow group">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-brand-red to-brand-crimson border border-brand-gold/70 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-layer-group text-brand-gold text-xl"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-green-500/15 border border-green-400/50 text-green-300 text-[10px] font-bold uppercase tracking-wider">Available</span>
+                            </div>
+                            <h3 class="font-display text-lg font-extrabold text-white group-hover:text-brand-gold transition mb-2">
+                                All GSM Tool Activations &amp; Credits
+                            </h3>
+                            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mb-5">
+                                Official licenses, renewals, and server credits for UnlockTool, DFT Pro, Chimera, Pandora, TSM, AMT &amp; Hydra.
+                            </p>
+                        </div>
+                        <button onclick="openOrderModal('GSM Tool Activation / Credits', 'Contact for Wholesale Rate')" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-brand-red to-brand-crimson border border-brand-gold/50 text-white font-extrabold text-sm hover:from-brand-gold hover:to-brand-goldDark hover:text-brand-black transition cursor-pointer flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-key text-xs"></i>
+                            Order Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. PC & Additional Services Section -->
+        <section id="services" class="py-16 sm:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-14">
+                    <span class="text-brand-gold text-xs font-bold uppercase tracking-[0.2em]">Complete GSM Solutions</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-black text-white mt-2 mb-3">
+                        PC &amp; Additional <span class="gold-gradient-text">Services</span>
+                    </h2>
+                    <p class="text-gray-400 text-sm sm:text-base">
+                        Everything a mobile software technician, shop owner, or creator needs under one roof.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Service 1 -->
+                    <div class="bg-brand-card border border-white/10 hover:border-brand-gold/55 rounded-2xl p-6 transition hover:-translate-y-1 hover:shadow-red-glow flex flex-col">
+                        <div class="w-12 h-12 rounded-xl bg-brand-red/20 border border-brand-gold/30 flex items-center justify-center mb-5">
+                            <i class="fa-brands fa-windows text-brand-gold text-xl"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">
+                            Windows 7 / 10 / 11 GSM PC Setups
+                        </h3>
+                        <p class="text-xs sm:text-sm text-gray-400 leading-relaxed flex-grow">
+                            Optimized Windows setups with Antivirus &amp; Defender Off plus all MTK, Qualcomm, SPD &amp; Samsung drivers pre-installed.
+                        </p>
+                        <button onclick="openOrderModal('Windows 7/10/11 GSM PC Setup (Antivirus & Defender Off)', 'Contact for Rate')" class="mt-5 text-xs font-extrabold text-brand-gold hover:text-white inline-flex items-center gap-1.5 transition cursor-pointer">
+                            Order Service <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="bg-brand-card border border-white/10 hover:border-brand-gold/55 rounded-2xl p-6 transition hover:-translate-y-1 hover:shadow-red-glow flex flex-col">
+                        <div class="w-12 h-12 rounded-xl bg-brand-red/20 border border-brand-gold/30 flex items-center justify-center mb-5">
+                            <i class="fa-solid fa-microchip text-brand-gold text-xl"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">
+                            Dead Boot Firmware &amp; Tested Flash Files
+                        </h3>
+                        <p class="text-xs sm:text-sm text-gray-400 leading-relaxed flex-grow">
+                            100% tested dead boot repair files, dump files, and stock ROMs for Samsung, Xiaomi, Vivo, Oppo, Realme &amp; Infinix.
+                        </p>
+                        <button onclick="openOrderModal('Dead Boot Firmware & Tested Flash Files', 'Contact for Rate')" class="mt-5 text-xs font-extrabold text-brand-gold hover:text-white inline-flex items-center gap-1.5 transition cursor-pointer">
+                            Order Service <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="bg-brand-card border border-white/10 hover:border-brand-gold/55 rounded-2xl p-6 transition hover:-translate-y-1 hover:shadow-red-glow flex flex-col">
+                        <div class="w-12 h-12 rounded-xl bg-brand-red/20 border border-brand-gold/30 flex items-center justify-center mb-5">
+                            <i class="fa-brands fa-tiktok text-brand-gold text-xl"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">
+                            UK TikTok Accounts &amp; Website Creation
+                        </h3>
+                        <p class="text-xs sm:text-sm text-gray-400 leading-relaxed flex-grow">
+                            Monetization-ready UK TikTok accounts and custom responsive websites for GSM shops and digital businesses.
+                        </p>
+                        <button onclick="openOrderModal('UK TikTok Account / Website Creation', 'Contact for Rate')" class="mt-5 text-xs font-extrabold text-brand-gold hover:text-white inline-flex items-center gap-1.5 transition cursor-pointer">
+                            Order Service <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- Service 4 -->
+                    <div class="bg-brand-card border border-white/10 hover:border-brand-gold/55 rounded-2xl p-6 transition hover:-translate-y-1 hover:shadow-red-glow flex flex-col">
+                        <div class="w-12 h-12 rounded-xl bg-brand-red/20 border border-brand-gold/30 flex items-center justify-center mb-5">
+                            <i class="fa-solid fa-unlock text-brand-gold text-xl"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">
+                            Official Unlocking, FRP &amp; MDM Bypass
+                        </h3>
+                        <p class="text-xs sm:text-sm text-gray-400 leading-relaxed flex-grow">
+                            Fast remote FRP removal, MDM/KG bypass, and official unlocking services for all major Android &amp; iOS brands.
+                        </p>
+                        <button onclick="openOrderModal('Official Unlocking / FRP / MDM Bypass', 'Contact for Rate')" class="mt-5 text-xs font-extrabold text-brand-gold hover:text-white inline-flex items-center gap-1.5 transition cursor-pointer">
+                            Order Service <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. How It Works (3 Crisp Steps) -->
+        <section class="py-16 sm:py-24 bg-brand-dark/75 border-y border-white/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-brand-gold text-xs font-bold uppercase tracking-[0.2em]">Fast &amp; Simple Process</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-black text-white mt-2 mb-3">
+                        How It <span class="gold-gradient-text">Works</span>
+                    </h2>
+                    <p class="text-gray-400 text-sm sm:text-base">
+                        Get your rental login or activation in just 3 easy steps.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-brand-card border border-brand-gold/20 rounded-2xl p-8 text-center">
+                        <div class="w-14 h-14 mx-auto rounded-full bg-gradient-to-br from-brand-red to-brand-crimson border-2 border-brand-gold flex items-center justify-center font-display text-xl font-black text-brand-gold shadow-gold-glow mb-5">
+                            1
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-2">Choose Tool / Service</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            Select your required tool rental, activation, or PC service and copy the ready order message.
+                        </p>
+                    </div>
+
+                    <div class="bg-brand-card border border-brand-gold/20 rounded-2xl p-8 text-center">
+                        <div class="w-14 h-14 mx-auto rounded-full bg-gradient-to-br from-brand-red to-brand-crimson border-2 border-brand-gold flex items-center justify-center font-display text-xl font-black text-brand-gold shadow-gold-glow mb-5">
+                            2
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-2">Easy Payment</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            Pay securely via <strong class="text-brand-gold">Easypaisa / JazzCash / Bank / USDT</strong> and share your payment screenshot.
+                        </p>
+                    </div>
+
+                    <div class="bg-brand-card border border-brand-gold/20 rounded-2xl p-8 text-center">
+                        <div class="w-14 h-14 mx-auto rounded-full bg-gradient-to-br from-brand-red to-brand-crimson border-2 border-brand-gold flex items-center justify-center font-display text-xl font-black text-brand-gold shadow-gold-glow mb-5">
+                            3
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-2">Get Instant Delivery</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            Receive your login credentials or activation instantly on WhatsApp (<strong class="text-white">0332 1632494</strong>).
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Professional Contact / Order CTA Banner -->
+        <section id="contact" class="py-16 sm:py-24">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="rounded-3xl bg-gradient-to-br from-brand-crimson/90 via-brand-card to-brand-black border border-brand-gold/45 p-8 sm:p-14 text-center shadow-red-glow relative overflow-hidden">
+                    <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-brand-gold/10 blur-3xl"></div>
+                    <div class="relative z-10">
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-black/50 border border-brand-gold/40 text-brand-gold text-xs font-bold uppercase tracking-widest mb-5">
+                            <i class="fa-brands fa-whatsapp text-green-400"></i> 24/7 Support Line
+                        </span>
+                        <h2 class="font-display text-2xl sm:text-4xl font-black text-white mb-3">
+                            Ready to Order on <span class="gold-gradient-text">Website?</span>
+                        </h2>
+                        <p class="text-gray-200 text-sm sm:text-base max-w-2xl mx-auto mb-8">
+                            Get instant tool rentals, lifetime activations, and reseller rates directly from AM Mobile Unlocking Service (AM SOFTWEAR).
+                        </p>
+
+                        <!-- Prominent Button with Number Directly Underneath -->
+                        <div class="flex flex-col items-center justify-center gap-4">
+                            <button
+                                onclick="openOrderModal('Instant Order from Website Banner', 'Best Available Rate')"
+                                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-10 py-4 rounded-xl bg-gradient-to-r from-brand-goldLight via-brand-gold to-brand-goldDark text-brand-black font-display font-extrabold text-base shadow-gold-glow hover:brightness-110 active:scale-[0.98] transition cursor-pointer"
+                            >
+                                <i class="fa-solid fa-bolt"></i>
+                                Ready to Order on Website?
+                            </button>
+
+                            <div class="flex flex-col sm:flex-row items-center gap-3 mt-1">
+                                <span class="font-display text-2xl sm:text-3xl font-black tracking-widest text-brand-gold">
+                                    0332 1632494
+                                </span>
+                                <button
+                                    onclick="copyPhoneNumber()"
+                                    class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-black/70 border border-brand-gold/50 text-white text-xs font-bold hover:bg-brand-gold hover:text-brand-black transition cursor-pointer"
+                                >
+                                    <i class="fa-regular fa-copy"></i>
+                                    Copy Number
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 8. Footer -->
+    <footer class="bg-brand-black border-t border-brand-gold/20 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-center md:text-left">
+                    <div class="font-display text-lg font-extrabold text-white">
+                        AM Mobile Unlocking Service <span class="text-brand-gold">(AM SOFTWEAR)</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-gray-400 mt-1">
+                        Official WhatsApp: <strong class="text-brand-gold tracking-wider">0332 1632494</strong> (+92 332 1632494)
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-6 text-xs sm:text-sm text-gray-400">
+                    <a href="#home" class="hover:text-brand-gold transition">Home</a>
+                    <a href="#rentals" class="hover:text-brand-gold transition">Tool Rentals</a>
+                    <a href="#activations" class="hover:text-brand-gold transition">Activations</a>
+                    <a href="#services" class="hover:text-brand-gold transition">PC &amp; Services</a>
+                    <a href="#contact" class="hover:text-brand-gold transition">Contact</a>
+                </div>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="text-xs text-gray-500 text-center sm:text-left">
+                    &copy; 2026 AM Mobile Unlocking Service (AM SOFTWEAR). All Rights Reserved.
+                </div>
+
+                <!-- POWERED BY AMIR Badge -->
+                <div class="inline-flex items-center gap-2 px-5 py-1.5 rounded-full bg-gradient-to-r from-brand-crimson/90 via-brand-red/75 to-brand-crimson/90 border border-brand-gold/80 shadow-gold-glow">
+                    <i class="fa-solid fa-crown text-brand-gold text-xs"></i>
+                    <span class="font-display text-xs font-black tracking-[0.2em] uppercase gold-gradient-text">
+                        POWERED BY AMIR
+                    </span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Order / Copy Message Modal (No external wa.me URLs) -->
+    <div id="orderModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="modal-animate w-full max-w-md bg-brand-card border border-brand-gold/55 rounded-2xl p-6 shadow-gold-glow-lg relative">
+            <button onclick="closeOrderModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white transition cursor-pointer" aria-label="Close Modal">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-11 h-11 rounded-xl bg-green-500/15 border border-green-400/50 flex items-center justify-center shrink-0">
+                    <i class="fa-brands fa-whatsapp text-green-400 text-2xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-display text-lg font-extrabold text-white">Order on Website</h3>
+                    <p class="text-xs text-brand-gold font-bold tracking-wider">WhatsApp: 0332 1632494 (+92 332 1632494)</p>
+                </div>
+            </div>
+
+            <label for="orderMessageText" class="block text-xs font-semibold text-gray-300 mb-2">
+                Copy this ready order message &amp; send on WhatsApp:
+            </label>
+            <textarea
+                id="orderMessageText"
+                rows="4"
+                class="w-full p-3.5 rounded-xl bg-brand-black border border-white/15 text-sm text-gray-100 focus:outline-none focus:border-brand-gold resize-none"
+                readonly
+            ></textarea>
+
+            <div class="mt-4 py-2.5 px-4 rounded-xl bg-brand-black/90 border border-brand-gold/35 flex items-center justify-between">
+                <span class="text-xs text-gray-400 font-medium">Official Number</span>
+                <span class="font-display text-base font-black text-brand-gold tracking-widest">0332 1632494</span>
+            </div>
+
+            <div class="mt-5 flex flex-col sm:flex-row gap-3">
+                <button onclick="copyOrderMessage()" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-brand-goldLight via-brand-gold to-brand-goldDark text-brand-black font-extrabold text-sm hover:brightness-110 transition cursor-pointer">
+                    <i class="fa-regular fa-copy"></i>
+                    Copy Order Message
+                </button>
+                <button onclick="copyPhoneNumber()" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-brand-black border border-brand-gold/50 text-white font-bold text-sm hover:bg-white/5 transition cursor-pointer">
+                    Copy Number
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification (replaces alert) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden items-center gap-2.5 px-5 py-3 rounded-xl bg-brand-black border border-brand-gold text-white text-sm font-bold shadow-gold-glow">
+        <i class="fa-solid fa-circle-check text-green-400"></i>
+        <span id="toastMessage">Copied!</span>
+    </div>
+
+    <!-- Application Script -->
+    <script>
+        // GSM Tool Rentals Dataset
+        const toolsData = [
+            {
+                name: 'UnlockTool',
+                duration: '6 Hours',
+                price: '~Rs. 100 - 150',
+                category: 'hourly',
+                tag: 'Most Popular',
+                icon: 'fa-unlock-keyhole',
+                desc: 'FRP, flash, bootloader, Mi Account, Oppo, Vivo & Samsung servicing.'
+            },
+            {
+                name: 'DFT Pro Tool',
+                duration: '48 Hours',
+                price: '~Rs. 330 - 450',
+                category: 'extended',
+                tag: 'Best Value',
+                icon: 'fa-screwdriver-wrench',
+                desc: 'Xiaomi, MTK, Qualcomm & Unisoc flashing, repair & FRP bypass.'
+            },
+            {
+                name: 'Chimera Pro Tool',
+                duration: 'Remote Slot',
+                price: 'Contact for Price',
+                category: 'pro',
+                tag: 'Pro Service',
+                icon: 'fa-shield-halved',
+                desc: 'Advanced Samsung, Huawei, Xiaomi, LG & Motorola remote servicing.'
+            },
+            {
+                name: 'Pandora Tool',
+                duration: 'Remote Slot',
+                price: 'Contact for Price',
+                category: 'pro',
+                tag: 'MTK Specialist',
+                icon: 'fa-box-open',
+                desc: 'Powerful MTK flashing, FRP, bootloader & network repair tool.'
+            },
+            {
+                name: 'TSM Tool Pro',
+                duration: '5 Hours',
+                price: '~Rs. 150 - 300',
+                category: 'hourly',
+                tag: 'Fast MDM/FRP',
+                icon: 'fa-mobile-screen-button',
+                desc: 'Infinix, Tecno, Itel MDM bypass, FRP, Qualcomm & MTK models.'
+            },
+            {
+                name: 'AMT (Android Multi Tool)',
+                duration: '2 - 3 Hours',
+                price: '~Rs. 150 - 250',
+                category: 'hourly',
+                tag: 'Budget Pick',
+                icon: 'fa-bolt',
+                desc: 'Vivo, Oppo, Realme, Mi & Transsion FRP, flash & auth support.'
+            },
+            {
+                name: 'TFM Tool Pro',
+                duration: '5 - 6 Hours',
+                price: '~Rs. 150 - 250',
+                category: 'hourly',
+                tag: 'Multi Brand',
+                icon: 'fa-layer-group',
+                desc: 'SPD/Unisoc, MTK & Qualcomm flashing, factory reset & FRP.'
+            },
+            {
+                name: 'Hydra Tool',
+                duration: '24 - 36 Hours',
+                price: '~Rs. 200 - 350',
+                category: 'extended',
+                tag: 'Long Duration',
+                icon: 'fa-dragon',
+                desc: 'Complete MTK, Qualcomm & Unisoc repair and flashing suite.'
+            }
+        ];
+
+        const toolsGrid = document.getElementById('toolsGrid');
+        const noToolsMessage = document.getElementById('noToolsMessage');
+        const toolSearch = document.getElementById('toolSearch');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        let activeFilter = 'all';
+
+        function renderTools() {
+            const query = toolSearch.value.trim().toLowerCase();
+            const filtered = toolsData.filter(tool => {
+                const matchesFilter = activeFilter === 'all' || tool.category === activeFilter;
+                const matchesQuery =
+                    tool.name.toLowerCase().includes(query) ||
+                    tool.desc.toLowerCase().includes(query) ||
+                    tool.tag.toLowerCase().includes(query);
+                return matchesFilter && matchesQuery;
+            });
+
+            if (filtered.length === 0) {
+                toolsGrid.innerHTML = '';
+                noToolsMessage.classList.remove('hidden');
+                return;
+            }
+
+            noToolsMessage.classList.add('hidden');
+            toolsGrid.innerHTML = filtered.map(tool => `
+                <div class="bg-brand-card hover:bg-brand-cardHover border border-white/10 hover:border-brand-gold/65 rounded-2xl p-5 flex flex-col justify-between transition duration-200 hover:-translate-y-1 hover:shadow-red-glow group">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-red/30 to-brand-crimson/55 border border-brand-gold/35 flex items-center justify-center shrink-0">
+                                <i class="fa-solid ${tool.icon} text-brand-gold text-lg"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-brand-red/20 border border-brand-gold/35 text-brand-gold text-[10px] font-bold uppercase tracking-wider">
+                                ${tool.tag}
+                            </span>
+                        </div>
+                        <h3 class="font-display text-lg font-extrabold text-white group-hover:text-brand-gold transition">
+                            ${tool.name}
+                        </h3>
+                        <div class="text-xs font-semibold text-gray-400 mt-1 mb-3 flex items-center gap-1.5">
+                            <i class="fa-regular fa-clock text-brand-gold"></i>
+                            ${tool.duration}
+                        </div>
+                        <p class="text-xs text-gray-400 leading-relaxed mb-5">
+                            ${tool.desc}
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10">
+                        <div class="font-display text-base font-black text-brand-gold mb-3">${tool.price}</div>
+                        <button
+                            onclick="openOrderModal('${tool.name} (${tool.duration})', '${tool.price}')"
+                            class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-brand-red to-brand-crimson border border-brand-gold/45 text-white font-bold text-sm hover:from-brand-gold hover:to-brand-goldDark hover:text-brand-black transition cursor-pointer flex items-center justify-center gap-2"
+                        >
+                            <i class="fa-solid fa-bolt text-xs"></i>
+                            Order Now
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Search & Filter Events
+        toolSearch.addEventListener('input', renderTools);
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                activeFilter = btn.dataset.filter;
+                filterButtons.forEach(b => {
+                    b.classList.remove('active', 'bg-brand-gold', 'text-brand-black', 'border-brand-gold');
+                    b.classList.add('bg-brand-card', 'text-gray-300', 'border-white/10');
+                });
+                btn.classList.add('active', 'bg-brand-gold', 'text-brand-black', 'border-brand-gold');
+                btn.classList.remove('bg-brand-card', 'text-gray-300', 'border-white/10');
+                renderTools();
+            });
+        });
+
+        // Initial render
+        renderTools();
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Order Modal Logic
+        const orderModal = document.getElementById('orderModal');
+        const orderMessageText = document.getElementById('orderMessageText');
+
+        function openOrderModal(itemName, price) {
+            orderMessageText.value =
+                `Assalam-o-Alaikum AM Mobile Unlocking Service (AM SOFTWEAR)!\n` +
+                `I want to order: ${itemName}\n` +
+                `Price: ${price}\n` +
+                `Please share payment details (Easypaisa / JazzCash / Bank / USDT).`;
+            orderModal.classList.remove('hidden');
+        }
+
+        function closeOrderModal() {
+            orderModal.classList.add('hidden');
+        }
+
+        orderModal.addEventListener('click', (e) => {
+            if (e.target === orderModal) closeOrderModal();
+        });
+
+        // Clipboard Copy Helper
+        function copyText(text, message) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                showToast(message);
+            } catch (err) {
+                showToast('Please copy manually.');
+            }
+            document.body.removeChild(temp);
+        }
+
+        function copyOrderMessage() {
+            copyText(orderMessageText.value, 'Order message copied! Send to 0332 1632494.');
+        }
+
+        function copyPhoneNumber() {
+            copyText('0332 1632494', 'Number 0332 1632494 copied!');
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2800);
+        }
+    </script>
+</body>
+</html>
+```
